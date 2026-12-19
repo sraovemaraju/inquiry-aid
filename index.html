@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InquiryAid | Departmental &amp; Bank Disciplinary Inquiry Guide</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonts: Inter & Merriweather -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#09101d',
+              900: '#0f172a',
+              800: '#1e293b',
+              700: '#334155',
+            },
+            amber: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Merriweather', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen overflow-x-hidden">
+
+  <!-- Toast Notification Container (No alert()/confirm() used) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Sticky Header with Consultant Contact & Navigation -->
+  <header class="bg-navy-900 text-white sticky top-0 z-40 shadow-lg border-b border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="#top" onclick="switchTab('overview'); return false;" class="flex items-center gap-3 shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400">
+          <i class="fa-solid fa-scale-balanced text-lg"></i>
+        </div>
+        <div>
+          <span class="font-serif font-bold text-xl tracking-tight text-white">Inquiry<span class="text-amber-400">Aid</span></span>
+          <p class="text-[11px] text-slate-400 leading-none mt-0.5">CCS (CCA) &amp; Bank Disciplinary Guide</p>
+        </div>
+      </a>
+
+      <!-- Consultant Details + Global Search -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs bg-navy-800/90 border border-navy-700 rounded-xl px-3.5 py-2">
+          <span class="text-amber-400 font-semibold flex items-center gap-1.5">
+            <i class="fa-solid fa-user-tie"></i>
+            <span>Consultant: <strong class="text-white">Vemaraju</strong></span>
+          </span>
+          <span class="hidden sm:inline text-navy-600">|</span>
+          <a href="tel:+917382102450" class="text-slate-200 hover:text-amber-400 transition flex items-center gap-1.5 font-medium">
+            <i class="fa-solid fa-phone text-amber-400"></i> +91 7382102450
+          </a>
+          <span class="hidden sm:inline text-navy-600">|</span>
+          <a href="mailto:srao.vemaraju@gmail.com" class="text-slate-200 hover:text-amber-400 transition flex items-center gap-1.5 font-medium break-all">
+            <i class="fa-solid fa-envelope text-amber-400"></i> srao.vemaraju@gmail.com
+          </a>
+        </div>
+
+        <div class="relative w-full sm:w-60">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input
+            id="global-search"
+            type="text"
+            placeholder="Search rules, terms, templates..."
+            class="w-full pl-8 pr-8 py-2 text-xs bg-navy-950/80 text-white placeholder-slate-400 border border-navy-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500"
+          />
+          <button id="clear-global-search" aria-label="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+            <i class="fa-solid fa-xmark text-xs"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab Bar -->
+    <nav class="bg-navy-950/75 border-t border-navy-800" aria-label="Main sections">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-1 overflow-x-auto no-scrollbar py-1.5" id="main-nav">
+        <button data-tab="overview" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-amber-500 text-navy-950">
+          <i class="fa-solid fa-house"></i> Overview
+        </button>
+        <button data-tab="roadmap" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-2 text-slate-300 hover:text-white hover:bg-navy-800">
+          <i class="fa-solid fa-route"></i> 11-Stage Roadmap
+        </button>
+        <button data-tab="bank" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-2 text-slate-300 hover:text-white hover:bg-navy-800">
+          <i class="fa-solid fa-building-columns"></i> Bank Disciplinary Rules
+        </button>
+        <button data-tab="ccs" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-2 text-slate-300 hover:text-white hover:bg-navy-800">
+          <i class="fa-solid fa-gavel"></i> CCS (CCA) Rules
+        </button>
+        <button data-tab="checklists" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-2 text-slate-300 hover:text-white hover:bg-navy-800">
+          <i class="fa-solid fa-list-check"></i> Role Checklists
+        </button>
+        <button data-tab="templates" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-2 text-slate-300 hover:text-white hover:bg-navy-800">
+          <i class="fa-solid fa-file-signature"></i> Draft Templates
+        </button>
+        <button data-tab="faq" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-2 text-slate-300 hover:text-white hover:bg-navy-800">
+          <i class="fa-solid fa-circle-question"></i> FAQ &amp; Glossary
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Search Results Drawer / Banner -->
+  <div id="search-results-panel" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+    <div class="bg-white border border-amber-300 rounded-2xl shadow-sm p-4 sm:p-5">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="text-sm font-bold text-navy-900 flex items-center gap-2">
+          <i class="fa-solid fa-magnifying-glass text-amber-600"></i>
+          <span>Results for "<span id="search-term-display"></span>"</span>
+          <span id="search-count-badge" class="text-xs font-semibold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">0</span>
+        </div>
+        <button id="close-search-panel" class="text-xs font-medium text-slate-500 hover:text-navy-900">Close</button>
+      </div>
+      <div id="search-results-list" class="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-72 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- OVERVIEW -->
+    <section id="view-overview" class="tab-view fade-in space-y-6">
+      <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 rounded-2xl p-6 sm:p-10 text-white shadow-xl border border-navy-700 relative overflow-hidden">
+        <div class="relative z-10 max-w-3xl">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30 px-3 py-1 rounded-full mb-4">
+            <i class="fa-solid fa-landmark"></i> Quasi-Judicial Procedural Guide
+          </span>
+          <h1 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight mb-3">
+            Comprehensive Guide to Departmental &amp; Bank Disciplinary Inquiries
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+            Practical, defensible guidance for Inquiring Authorities, Presenting Officers, Charged Officers/Employees, and Defence Assistants under <strong>CCS (CCA) Rules, 1965</strong> and <strong>Public Sector Bank Regulations &amp; Bipartite Settlements</strong>.
+          </p>
+
+          <!-- Dual-Track Framework Selector -->
+          <div class="bg-navy-950/70 border border-navy-700 rounded-xl p-3.5 inline-block w-full sm:w-auto">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-400 mb-2 flex items-center gap-1.5">
+              <i class="fa-solid fa-sliders"></i> Dual-Track Framework Selector
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <button id="fw-ccs" onclick="setFramework('ccs')" class="px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 bg-amber-500 text-navy-950">
+                <i class="fa-solid fa-landmark"></i> Central Civil Services / State Rules (CCS CCA)
+              </button>
+              <button id="fw-bank" onclick="setFramework('bank')" class="px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 bg-navy-800 text-slate-200 border border-navy-600 hover:bg-navy-700">
+                <i class="fa-solid fa-building-columns"></i> Public Sector Banks (PSBs) / Bipartite Settlements
+              </button>
+            </div>
+          </div>
+        </div>
+        <i class="fa-solid fa-scale-balanced absolute -right-10 -bottom-10 text-[210px] text-white/5 pointer-events-none hidden md:block"></i>
+      </div>
+
+      <!-- Active Track Summary -->
+      <div id="framework-banner" class="bg-white border-l-4 border-amber-500 rounded-xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3"></div>
+
+      <!-- Penalty Comparison -->
+      <div>
+        <h2 class="font-serif text-lg sm:text-xl font-bold text-navy-900">Minor vs. Major Penalties</h2>
+        <p id="penalty-caption" class="text-xs sm:text-sm text-slate-500 mb-3"></p>
+        <div id="penalty-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Role Quick Cards -->
+      <div>
+        <h2 class="font-serif text-lg sm:text-xl font-bold text-navy-900 mb-3">Role-Based Guidance &amp; Checklists</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <button onclick="openChecklistRole('IA')" class="text-left bg-white hover:bg-slate-50 border border-slate-200 hover:border-amber-400 rounded-2xl p-5 shadow-sm transition group">
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-amber-400 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+              <i class="fa-solid fa-gavel text-lg"></i>
+            </div>
+            <h3 class="font-bold text-navy-900 text-sm sm:text-base">Inquiring Authority (IA / IO)</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Neutral fact-finder managing hearings, Daily Order Sheets, evidence marking, and findings.</p>
+            <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 mt-3">Open Checklist <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+          </button>
+          <button onclick="openChecklistRole('PO')" class="text-left bg-white hover:bg-slate-50 border border-slate-200 hover:border-amber-400 rounded-2xl p-5 shadow-sm transition group">
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-amber-400 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+              <i class="fa-solid fa-briefcase text-lg"></i>
+            </div>
+            <h3 class="font-bold text-navy-900 text-sm sm:text-base">Presenting Officer (PO)</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Presents RUDs/vouchers, examines prosecution/management witnesses, and drafts PO Brief.</p>
+            <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 mt-3">Open Checklist <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+          </button>
+          <button onclick="openChecklistRole('CO')" class="text-left bg-white hover:bg-slate-50 border border-slate-200 hover:border-amber-400 rounded-2xl p-5 shadow-sm transition group">
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-amber-400 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+              <i class="fa-solid fa-user-check text-lg"></i>
+            </div>
+            <h3 class="font-bold text-navy-900 text-sm sm:text-base">Charged Officer / Employee</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Submits WSD, inspects CBS logs/records, cross-examines witnesses, and files appeals.</p>
+            <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 mt-3">Open Checklist <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+          </button>
+          <button onclick="openChecklistRole('DA')" class="text-left bg-white hover:bg-slate-50 border border-slate-200 hover:border-amber-400 rounded-2xl p-5 shadow-sm transition group">
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-amber-400 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+              <i class="fa-solid fa-shield-halved text-lg"></i>
+            </div>
+            <h3 class="font-bold text-navy-900 text-sm sm:text-base">Defence Assistant / Rep.</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Assists with discovery requests, cross-examination strategy, and written defence briefs.</p>
+            <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 mt-3">Open Checklist <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11-STAGE ROADMAP -->
+    <section id="view-roadmap" class="tab-view hidden fade-in space-y-5">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-sm">
+        <div>
+          <h2 class="font-serif font-bold text-navy-900 text-lg">Interactive 11-Stage Inquiry Roadmap</h2>
+          <p class="text-xs text-slate-500">Select any stage to inspect steps, timelines, natural justice checks, and Bank vs. CCS differences</p>
+        </div>
+        <span id="roadmap-track-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-navy-900 text-amber-400 self-start sm:self-auto"></span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div id="roadmap-list" class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2"></div>
+        <div id="roadmap-detail" class="lg:col-span-7 lg:sticky lg:top-32"></div>
+      </div>
+    </section>
+
+    <!-- BANK DISCIPLINARY RULES -->
+    <section id="view-bank" class="tab-view hidden fade-in space-y-6">
+      <div class="bg-gradient-to-r from-navy-900 to-navy-800 rounded-2xl p-6 text-white shadow-md">
+        <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Public Sector Banks (PSBs)</span>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold mt-1">Bank Disciplinary Rules &amp; Bipartite Settlements</h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-3xl">
+          Reference for <strong>Officer Employees' (Discipline &amp; Appeal) Regulations, 1976</strong> and <strong>Bipartite Settlements</strong> for Award Staff (Clerical &amp; Subordinate).
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 bg-slate-50 border-b border-slate-200">
+          <h3 class="font-serif font-bold text-navy-900 text-base">Officer Regulations vs. Award Staff Comparison</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 border-b border-slate-200 text-navy-900">
+                <th class="py-3 px-5 font-semibold">Feature</th>
+                <th class="py-3 px-5 font-semibold border-l border-slate-200">Officer Employees (D&amp;A Regulations)</th>
+                <th class="py-3 px-5 font-semibold border-l border-slate-200">Award Staff (Bipartite Settlements)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr>
+                <td class="py-3 px-5 font-semibold text-navy-900">Penalty Structure</td>
+                <td class="py-3 px-5 border-l border-slate-200">Minor (Reg. 4(a)–(e)) &amp; Major (Reg. 4(f)–(j)); inquiry under Reg. 6 (Major) / Reg. 8 (Minor).</td>
+                <td class="py-3 px-5 border-l border-slate-200">Minor misconduct (warning, censure, stoppage of increment ≤6 months) &amp; Gross misconduct (dismissal, removal, discharge).</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-5 font-semibold text-navy-900">Hearing on Punishment</td>
+                <td class="py-3 px-5 border-l border-slate-200">Written representation on Inquiry Report (15 days) &amp; tentative disagreement note if applicable.</td>
+                <td class="py-3 px-5 border-l border-slate-200"><strong>Mandatory personal hearing</strong> on proposed punishment before passing final order.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-5 font-semibold text-navy-900">Defence Representative</td>
+                <td class="py-3 px-5 border-l border-slate-200">Fellow officer/employee; legal practitioner only if PO is a lawyer or DA permits.</td>
+                <td class="py-3 px-5 border-l border-slate-200">Union office-bearer / registered trade union representative; advocates only with Bank consent.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-5 font-semibold text-navy-900">Key Evidence</td>
+                <td class="py-3 px-5 border-l border-slate-200">Loan sanction files, vouchers, inspection reports, and CBS maker-checker logs.</td>
+                <td class="py-3 px-5 border-l border-slate-200">Attendance registers, cash/teller scrolls, vouchers, CCTV/CBS audit trails.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+          <h4 class="font-bold text-navy-900 text-sm sm:text-base mb-1.5"><i class="fa-solid fa-eye text-amber-600 mr-1.5"></i> CVC First &amp; Second Stage Advice</h4>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Where vigilance angles exist (especially Scale III &amp; above officers), banks obtain CVC advice before issuing the Charge Sheet and before final orders.</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+          <h4 class="font-bold text-navy-900 text-sm sm:text-base mb-1.5"><i class="fa-solid fa-wallet text-amber-600 mr-1.5"></i> Suspension &amp; Subsistence Allowance</h4>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Officers typically receive 50% pay for the first 3 months (subject to Reg. 14). Award staff follow Bipartite Settlement rates (1/3rd, 1/2, or full pay after 1 year if delay is not employee-attributable).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CCS (CCA) RULES & PITFALLS -->
+    <section id="view-ccs" class="tab-view hidden fade-in space-y-6">
+      <div class="bg-gradient-to-r from-navy-900 to-navy-800 rounded-2xl p-6 text-white shadow-md">
+        <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Government Departments</span>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold mt-1">CCS (CCA) Rules, 1965 &amp; Safeguards</h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-3xl">
+          Core procedures under <strong>Rule 14</strong> (Major), <strong>Rule 16</strong> (Minor), <strong>Rule 14(18)</strong> general examination, and natural justice safeguards.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="font-serif font-bold text-navy-900 text-base sm:text-lg">Common Pitfalls &amp; Natural Justice Safeguards</h3>
+            <p class="text-xs text-slate-500">Filter safeguards to prevent procedural lapses that vitiate inquiries</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="pitfall-filters">
+            <button data-pf="all" class="pf-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 text-white">All</button>
+            <button data-pf="natural-justice" class="pf-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Natural Justice</button>
+            <button data-pf="procedure" class="pf-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Procedure</button>
+            <button data-pf="order" class="pf-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Orders</button>
+          </div>
+        </div>
+        <div id="pitfalls-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ROLE CHECKLISTS -->
+    <section id="view-checklists" class="tab-view hidden fade-in space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap gap-2" id="role-tabs">
+          <button data-role="IA" class="role-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy-900 text-white">IA / IO</button>
+          <button data-role="PO" class="role-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100">PO</button>
+          <button data-role="CO" class="role-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100">CO / CE</button>
+          <button data-role="DA" class="role-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100">DA / DR</button>
+        </div>
+        <button id="reset-role-btn" class="text-xs font-semibold text-rose-600 hover:bg-rose-50 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 self-start sm:self-auto">
+          <i class="fa-solid fa-rotate-left"></i> Reset Role Progress
+        </button>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <h2 id="checklist-heading" class="font-serif font-bold text-navy-900 text-base sm:text-lg"></h2>
+            <p class="text-xs text-slate-500">Saved automatically via localStorage on this browser</p>
+          </div>
+          <div class="text-right">
+            <span id="checklist-pct" class="text-xl font-bold text-amber-600">0%</span>
+            <p id="checklist-count" class="text-xs text-slate-500">0 of 0 done</p>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="checklist-bar" class="h-full bg-gradient-to-r from-amber-500 to-amber-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="checklist-list" class="bg-white rounded-2xl border border-slate-200 shadow-sm divide-y divide-slate-100"></div>
+    </section>
+
+    <!-- DRAFT TEMPLATES -->
+    <section id="view-templates" class="tab-view hidden fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div id="templates-menu" class="lg:col-span-4 space-y-2"></div>
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-navy-900 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span id="template-tag" class="text-[11px] font-semibold uppercase tracking-wider text-amber-400"></span>
+              <h2 id="template-heading" class="font-serif font-bold text-white text-base"></h2>
+            </div>
+            <button id="copy-template-btn" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-navy-950 font-semibold text-xs rounded-lg transition flex items-center gap-2 self-start sm:self-auto">
+              <i class="fa-regular fa-copy"></i> Copy Draft
+            </button>
+          </div>
+          <div class="p-5 bg-slate-50/60">
+            <textarea id="template-editor" rows="18" class="w-full bg-white border border-slate-200 rounded-xl p-4 text-xs sm:text-sm font-mono text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-500/40"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & GLOSSARY -->
+    <section id="view-faq" class="tab-view hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <h2 class="font-serif font-bold text-navy-900 text-lg">Frequently Asked Questions</h2>
+          <input id="faq-filter" type="text" placeholder="Filter FAQ..." class="w-full sm:w-64 px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500/40" />
+        </div>
+        <div id="faq-list" class="space-y-2.5"></div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <h2 class="font-serif font-bold text-navy-900 text-lg">Glossary of Terms</h2>
+          <input id="glossary-filter" type="text" placeholder="Filter glossary..." class="w-full sm:w-64 px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500/40" />
+        </div>
+        <div id="glossary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer with Consultant Contact & Disclaimer -->
+  <footer class="mt-auto bg-white border-t-4 border-amber-500 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
+      <h3 class="font-serif font-bold text-navy-900 text-lg sm:text-xl mb-1.5">
+        Need Legal &amp; Procedural Assistance with Departmental or Bank Inquiry Proceedings?
+      </h3>
+      <p class="text-sm font-semibold text-navy-800 mb-3">
+        Consultation &amp; Guidance by: <span class="text-amber-700">Vemaraju</span> (Advisor &amp; Inquiry Procedure Expert)
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3 text-sm font-semibold mb-3">
+        <a href="tel:+917382102450" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-navy-900 text-white hover:bg-navy-800 transition">
+          <i class="fa-solid fa-phone text-amber-400"></i> +91 7382102450
+        </a>
+        <a href="mailto:srao.vemaraju@gmail.com" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-500 text-navy-950 hover:bg-amber-600 transition">
+          <i class="fa-solid fa-envelope"></i> srao.vemaraju@gmail.com
+        </a>
+      </div>
+      <p class="text-xs font-medium text-slate-600 mb-5">
+        <i class="fa-solid fa-location-dot text-amber-600 mr-1"></i> Available for Bank Officers, Defence Assistants &amp; Inquiring Authorities across India
+      </p>
+      <div class="max-w-4xl mx-auto bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+        <strong class="text-navy-900">Disclaimer:</strong> For educational and procedural reference only; not formal legal advice. Always verify applicable Service Regulations, Bipartite Settlements, and current DoPT/CVC/Bank circulars.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const FRAMEWORKS = {
+      ccs: {
+        badge: "CCS (CCA) Rules, 1965",
+        banner: "Active Track: <strong>CCS (CCA) Rules, 1965</strong> (Rule 11 Penalties, Rule 14 Major Inquiry, Rule 16 Minor Procedure, Article 311(2)).",
+        targetTab: "ccs",
+        caption: "Under Rule 11 of CCS (CCA) Rules, 1965",
+        minor: ["Censure", "Withholding of promotion", "Recovery from pay for pecuniary loss", "Reduction to lower stage (≤3 yrs, non-cumulative)", "Withholding of increments"],
+        major: ["Reduction to lower stage/grade/post", "Compulsory Retirement", "Removal from service", "Dismissal from service"]
+      },
+      bank: {
+        badge: "PSB Regulations & Bipartite Settlements",
+        banner: "Active Track: <strong>Public Sector Banks</strong> (Officer Employees' D&amp;A Regulations, 1976 &amp; Bipartite Settlements for Award Staff).",
+        targetTab: "bank",
+        caption: "Under Bank Officer D&amp;A Regulations (Reg. 4) &amp; Bipartite Settlements",
+        minor: ["Warning / Censure", "Withholding of increments (Award Staff: ≤6 months)", "Withholding of promotion (Officers)", "Recovery from pay for loss"],
+        major: ["Reduction to lower grade/scale", "Compulsory Retirement", "Removal from service", "Dismissal / Discharge with superannuation benefits"]
+      }
+    };
+
+    const STAGES = [
+      { id: 1, title: "Preliminary Investigation / Show Cause", time: "2–6 Weeks", steps: ["Gather audit reports, complaints, vouchers, or vigilance inputs.", "Seek explanation from the official where appropriate.", "Assess prima facie misconduct and vigilance angle."], guard: "Fact-finding reports alone cannot justify major penalties.", diff: "Banks seek CVC First Stage Advice for vigilance-angle cases (Scale III+)." },
+      { id: 2, title: "Charge Sheet / Articles of Charge", time: "1–2 Weeks", steps: ["Competent DA approves the Charge Sheet personally.", "Draft specific Articles of Charge and Statement of Imputations.", "Attach RUD list and witness list."], guard: "Vague or unapproved charges vitiate proceedings.", diff: "CCS Rule 14(3) & Bank Reg. 6(3) follow parallel annexure structures." },
+      { id: 3, title: "Written Statement of Defence (WSD)", time: "10–15 Days", steps: ["CO/CE submits para-wise reply admitting or denying charges.", "DA applies mind to WSD before ordering inquiry."], guard: "Mechanical IA appointment without considering WSD is a lapse.", diff: "Extensions may be granted for genuine reasons." },
+      { id: 4, title: "Appointment of IA & PO", time: "1–2 Weeks", steps: ["Appoint unbiased IA/IO and PO; transmit complete folder.", "Set inquiry completion timeline (typically 6 months)."], guard: "Rule against bias: IA cannot be complainant, witness, or fact-finder.", diff: "Banks may appoint senior officers or CDIs." },
+      { id: 5, title: "Preliminary Hearing (PH)", time: "Within 20 Days", steps: ["Confirm receipt of Charge Sheet and plea.", "Approve DA/DR; order inspection of original RUDs & ADD review."], guard: "Record Daily Order Sheet (DOS) signed by IA, PO, and CO/CE.", diff: "Banks include physical vouchers and CBS audit trail inspection." },
+      { id: 6, title: "Regular Hearings — Prosecution / Management", time: "1–3 Months", steps: ["PO exhibits RUDs through witnesses; conducts Examination-in-Chief.", "CO/DA cross-examines; PO may re-examine on new points."], guard: "Read over and sign every witness deposition.", diff: "Witnesses are SW/PW in CCS and MW in Banks." },
+      { id: 7, title: "Regular Hearings — Defence Case", time: "1–2 Months", steps: ["CO/CE leads DE & DW; PO cross-examines.", "Mandatory general examination of CO/CE on incriminating evidence."], guard: "Skipping Rule 14(18) / Reg. 6(17) questioning risks quashing.", diff: "Applies whenever CO does not testify as a witness." },
+      { id: 8, title: "Written Briefs", time: "10–15 Days Each", steps: ["PO submits Written Brief first; IA supplies copy to CO/CE.", "CO/CE submits Defence Brief mapped to evidence."], guard: "No new facts or unexhibited documents in briefs.", diff: "CCS Rule 14(19) / Bank Reg. 6(18)." },
+      { id: 9, title: "Inquiry Report Submission", time: "3–4 Weeks", steps: ["Evaluate evidence by preponderance of probability.", "Record Proved / Not Proved / Partially Proved per charge."], guard: "IA must NOT recommend any penalty.", diff: "IA becomes functus officio upon submission." },
+      { id: 10, title: "DA Decision & Representation", time: "2–4 Weeks", steps: ["Supply Inquiry Report (and tentative Disagreement Note if any) to CO/CE.", "Consider representation and CVC/UPSC advice if applicable."], guard: "Non-supply of report violates natural justice.", diff: "Award Staff receive mandatory personal hearing on proposed penalty." },
+      { id: 11, title: "Final Speaking Order & Appeal", time: "Appeal: 45 Days", steps: ["Pass reasoned Speaking Order with proportionate penalty.", "Appeal within 45 days to Appellate Authority."], guard: "Cryptic non-speaking orders are liable to be quashed.", diff: "Bank Officer Appeal: Reg. 17; CCS Appeal: Rule 23." }
+    ];
+
+    const CHECKLISTS = {
+      IA: { title: "Inquiring Authority (IA / IO) Checklist", items: ["Verified no bias or prior fact-finding role", "Issued Preliminary Hearing notice", "Signed Daily Order Sheets with copies to both sides", "Verified DA/DR consent & ceiling", "Facilitated RUD/CBS inspection & reasoned ADD orders", "Marked exhibits systematically", "Obtained signed witness depositions", "Conducted Rule 14(18) / Reg. 6(17) examination", "Supplied PO Brief before Defence Brief", "Submitted reasoned report without penalty recommendation"] },
+      PO: { title: "Presenting Officer (PO) Checklist", items: ["Mapped RUDs to Articles of Charge", "Kept original records/vouchers ready for inspection", "Ensured timely attendance of witnesses", "Marked exhibits through witnesses", "Conducted non-leading examination-in-chief", "Prepared structured cross-examination of DWs", "Submitted evidence-backed PO Brief", "Avoided introducing unexhibited facts in brief"] },
+      CO: { title: "Charged Officer / Employee Checklist", items: ["Acknowledged Charge Sheet & Annexures", "Submitted para-wise WSD in time", "Nominated eligible DA/DR with consent", "Inspected original RUDs & CBS logs", "Submitted reasoned ADD & DW list", "Signed DOS (noting objections if any)", "Cross-examined prosecution/management witnesses", "Received PO Brief before Defence Brief", "Filed representation / Appeal within 45 days"] },
+      DA: { title: "Defence Assistant / Representative Checklist", items: ["Submitted consent & ceiling certificate", "Helped structure factual WSD", "Identified key ADD/CBS records", "Reviewed original documents for discrepancies", "Prepared targeted cross-examination points", "Protected CO/CE against improper questioning", "Drafted evidence-based Defence Brief", "Assisted with report representation"] }
+    };
+
+    const PITFALLS = [
+      { cat: "natural-justice", tag: "Natural Justice", title: "Non-Supply of RUDs", desc: "Denying copies or inspection of relied-upon documents listed in Annexure III vitiates the inquiry." },
+      { cat: "natural-justice", tag: "Bias Rule", title: "IA Acting as Prosecutor", desc: "Aggressive questioning by the IA to fill PO gaps indicates bias and risks quashing." },
+      { cat: "procedure", tag: "Procedure", title: "Skipping General Examination", desc: "Omitting Rule 14(18) / Reg. 6(17) questioning after defence closure is a frequent defect." },
+      { cat: "procedure", tag: "Ex-Parte", title: "Improper Ex-Parte Inquiry", desc: "Requires proper repeated notices; PO must still prove charges on record." },
+      { cat: "order", tag: "Final Order", title: "Non-Speaking Penalty Order", desc: "Failing to address CO/CE contentions in a reasoned order invites judicial intervention." },
+      { cat: "order", tag: "Jurisdiction", title: "IA Recommending Penalty", desc: "Recommending punishment exceeds the IO's fact-finding mandate." }
+    ];
+
+    const TEMPLATES = [
+      { id: "dos", tag: "Stage 5 • PH", title: "Daily Order Sheet (Preliminary Hearing)", body: "DAILY ORDER SHEET NO. 01\nDate: [DD/MM/YYYY] | Time: [HH:MM] | Venue: [OFFICE]\nCase: Inquiry against [NAME, DESIGNATION] (Ref: Charge Sheet [NO.])\n\n1. Charge sheet receipt confirmed; plea recorded as [NOT GUILTY / GUILTY].\n2. Defence Assistant/Rep. [NAME] permitted subject to rules.\n3. Inspection of original RUDs/vouchers scheduled on [DATE].\n4. Next hearing adjourned to [DATE] at [TIME].\n\nSignatures: PO _________ | CO/CE _________ | IA _________" },
+      { id: "add", tag: "Stage 5 • Defence", title: "Request for Additional Documents (ADD)", body: "To: [Inquiring Authority]\nSubject: Request for Additional Defence Documents — Memo No. [NO.]\n\nSir/Madam,\nPlease summon the following records for effective defence:\n1. [Document / File No. / CBS Log Period] — Relevance: [State link to charge]\n2. [Document / File No. / Date] — Relevance: [State link to charge]\n\nYours faithfully,\n[Signature] | [CO/CE Name] | [Date]" },
+      { id: "brief", tag: "Stage 8 • Brief", title: "Written Defence Brief Outline", body: "WRITTEN DEFENCE BRIEF\nRef: Charge Sheet No. [NO.] dated [DATE]\n\n1. Procedural Points: [RUDs, ADD, timelines]\n2. Charge-wise Analysis: [Map exhibits & cross-examination admissions]\n3. Prayer: Findings of 'NOT PROVED' on all Articles of Charge.\n\n[Signature] | [Name] | [Date]" },
+      { id: "report", tag: "Stage 9 • Report", title: "Inquiry Report Summary Format", body: "INQUIRY REPORT\nCO/CE: [NAME] | Charge Sheet: [NO.]\n\n1. Introduction & Hearings\n2. Articles of Charge\n3. Management/Prosecution Case (Exhibits & Witnesses)\n4. Defence Case & General Examination\n5. Assessment (Preponderance of Probability)\n6. Findings: Article I — [PROVED / NOT PROVED]\n\n[Signature] | Inquiring Authority | [Date]" }
+    ];
+
+    const FAQS = [
+      { q: "What is the standard of proof in departmental & bank inquiries?", a: "Preponderance of probability—not proof beyond reasonable doubt—though findings must still rest on credible evidence." },
+      { q: "Can departmental and criminal cases run together?", a: "Yes, unless complicated questions of law and fact on identical evidence justify staying the inquiry." },
+      { q: "Can an official engage a private advocate?", a: "Generally only if permitted by applicable rules/DA or if the PO is a legal practitioner." }
+    ];
+
+    const GLOSSARY = [
+      { term: "RUD", def: "Relied-Upon Document listed with the Charge Sheet." },
+      { term: "ADD", def: "Additional Defence Document sought by CO/CE." },
+      { term: "DOS", def: "Daily Order Sheet recording each hearing sitting." },
+      { term: "IA / IO", def: "Inquiring Authority / Inquiry Officer." },
+      { term: "PO", def: "Presenting Officer representing Department/Bank." },
+      { term: "DA / DR", def: "Defence Assistant / Defence Representative (or Disciplinary Authority in context)." }
+    ];
+
+    let activeFw = "ccs";
+    let activeStage = 1;
+    let activeRole = "IA";
+    let activePitfallFilter = "all";
+    let activeTemplate = "dos";
+
+    function toast(msg) {
+      const box = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      el.className = "bg-navy-900 text-white px-4 py-3 rounded-xl shadow-lg border border-navy-700 text-xs sm:text-sm flex items-center gap-2 fade-in";
+      el.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i><span>${msg}</span>`;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 2400);
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-view").forEach(v => v.classList.add("hidden"));
+      document.getElementById(`view-${tab}`).classList.remove("hidden");
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        const on = btn.dataset.tab === tab;
+        btn.className = `nav-tab whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm transition flex items-center gap-2 ${on ? "font-semibold bg-amber-500 text-navy-950" : "font-medium text-slate-300 hover:text-white hover:bg-navy-800"}`;
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setFramework(fw) {
+      activeFw = fw;
+      const cfg = FRAMEWORKS[fw];
+      document.getElementById("fw-ccs").className = `px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 ${fw === "ccs" ? "bg-amber-500 text-navy-950" : "bg-navy-800 text-slate-200 border border-navy-600 hover:bg-navy-700"}`;
+      document.getElementById("fw-bank").className = `px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 ${fw === "bank" ? "bg-amber-500 text-navy-950" : "bg-navy-800 text-slate-200 border border-navy-600 hover:bg-navy-700"}`;
+      document.getElementById("framework-banner").innerHTML = `<p class="text-xs sm:text-sm text-slate-700">${cfg.banner}</p><button onclick="switchTab('${cfg.targetTab}')" class="text-xs font-semibold bg-amber-100 hover:bg-amber-200 text-navy-900 px-3 py-1.5 rounded-lg shrink-0">Open ${cfg.badge} &rarr;</button>`;
+      document.getElementById("penalty-caption").textContent = cfg.caption;
+      document.getElementById("roadmap-track-badge").textContent = cfg.badge;
+      document.getElementById("penalty-cards").innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="font-bold text-amber-800 text-sm sm:text-base mb-2.5">Minor Penalties</h3>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700">${cfg.minor.map(m => `<li><i class="fa-solid fa-check text-amber-600 mr-2"></i>${m}</li>`).join("")}</ul>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="font-bold text-rose-800 text-sm sm:text-base mb-2.5">Major Penalties</h3>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700">${cfg.major.map(m => `<li><i class="fa-solid fa-shield-halved text-rose-600 mr-2"></i>${m}</li>`).join("")}</ul>
+        </div>`;
+    }
+
+    function renderRoadmap() {
+      document.getElementById("roadmap-list").innerHTML = STAGES.map(s => `
+        <button onclick="selectStage(${s.id})" class="w-full text-left p-3 rounded-xl border transition flex items-center gap-3 ${s.id === activeStage ? "bg-navy-900 text-white border-navy-900" : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200"}">
+          <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${s.id === activeStage ? "bg-amber-500 text-navy-950" : "bg-white border border-slate-300 text-navy-900"}">${s.id}</span>
+          <div class="min-w-0"><div class="text-xs sm:text-sm font-semibold truncate">${s.title}</div><div class="text-[11px] ${s.id === activeStage ? "text-amber-300" : "text-slate-500"}">${s.time}</div></div>
+        </button>`).join("");
+      const st = STAGES.find(x => x.id === activeStage);
+      document.getElementById("roadmap-detail").innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-navy-900 px-6 py-5 text-white">
+            <div class="flex items-center justify-between text-xs mb-1"><span class="text-amber-300 font-bold uppercase">Stage ${st.id} of 11</span><span class="text-slate-300">${st.time}</span></div>
+            <h3 class="font-serif font-bold text-xl">${st.title}</h3>
+          </div>
+          <div class="p-6 space-y-4 text-xs sm:text-sm">
+            <ol class="space-y-2 text-slate-700">${st.steps.map((x, i) => `<li class="flex gap-2.5"><span class="w-5 h-5 rounded-full bg-navy-900 text-white text-[11px] font-bold flex items-center justify-center shrink-0">${i + 1}</span><span>${x}</span></li>`).join("")}</ol>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-amber-950"><strong>Safeguard:</strong> ${st.guard}</div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-700"><strong>Bank vs. CCS Note:</strong> ${st.diff}</div>
+          </div>
+        </div>`;
+    }
+    function selectStage(id) { activeStage = id; renderRoadmap(); }
+
+    function loadChecks() {
+      try { return JSON.parse(localStorage.getItem("inquiryaid_checks_v2") || "{}"); } catch { return {}; }
+    }
+    function saveChecks(obj) {
+      try { localStorage.setItem("inquiryaid_checks_v2", JSON.stringify(obj)); } catch {}
+    }
+    function openChecklistRole(role) { activeRole = role; switchTab("checklists"); renderChecklist(); }
+    function renderChecklist() {
+      document.querySelectorAll(".role-btn").forEach(b => {
+        const on = b.dataset.role === activeRole;
+        b.className = `role-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition ${on ? "bg-navy-900 text-white" : "text-slate-600 hover:bg-slate-100"}`;
+      });
+      const data = CHECKLISTS[activeRole];
+      const saved = loadChecks()[activeRole] || {};
+      document.getElementById("checklist-heading").textContent = data.title;
+      let done = 0;
+      document.getElementById("checklist-list").innerHTML = data.items.map((item, idx) => {
+        const checked = !!saved[idx];
+        if (checked) done++;
+        return `<label class="flex items-start gap-3.5 p-4 cursor-pointer hover:bg-slate-50 select-none">
+          <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleCheck(${idx})" class="mt-0.5 w-4 h-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500" />
+          <span class="text-xs sm:text-sm ${checked ? "line-through text-slate-400" : "text-slate-700"}">${item}</span>
+        </label>`;
+      }).join("");
+      const pct = Math.round((done / data.items.length) * 100);
+      document.getElementById("checklist-pct").textContent = `${pct}%`;
+      document.getElementById("checklist-count").textContent = `${done} of ${data.items.length} done`;
+      document.getElementById("checklist-bar").style.width = `${pct}%`;
+    }
+    function toggleCheck(idx) {
+      const all = loadChecks();
+      all[activeRole] = all[activeRole] || {};
+      all[activeRole][idx] = !all[activeRole][idx];
+      saveChecks(all);
+      renderChecklist();
+    }
+
+    function renderPitfalls() {
+      document.querySelectorAll(".pf-btn").forEach(b => {
+        const on = b.dataset.pf === activePitfallFilter;
+        b.className = `pf-btn px-3 py-1.5 rounded-lg text-xs font-semibold ${on ? "bg-navy-900 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`;
+      });
+      const items = PITFALLS.filter(p => activePitfallFilter === "all" || p.cat === activePitfallFilter);
+      document.getElementById("pitfalls-grid").innerHTML = items.map(p => `
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <span class="text-[10px] font-bold uppercase bg-amber-100 text-amber-800 px-2 py-0.5 rounded">${p.tag}</span>
+          <h4 class="font-bold text-navy-900 text-sm mt-2 mb-1">${p.title}</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">${p.desc}</p>
+        </div>`).join("");
+    }
+
+    function renderTemplates() {
+      document.getElementById("templates-menu").innerHTML = TEMPLATES.map(t => `
+        <button onclick="selectTemplate('${t.id}')" class="w-full text-left p-3.5 rounded-xl border transition ${t.id === activeTemplate ? "bg-navy-900 text-white border-navy-900" : "bg-white hover:bg-slate-50 text-slate-800 border-slate-200"}">
+          <div class="text-[11px] font-semibold uppercase ${t.id === activeTemplate ? "text-amber-400" : "text-amber-700"}">${t.tag}</div>
+          <div class="font-bold text-xs sm:text-sm mt-0.5">${t.title}</div>
+        </button>`).join("");
+      const tpl = TEMPLATES.find(t => t.id === activeTemplate);
+      document.getElementById("template-tag").textContent = tpl.tag;
+      document.getElementById("template-heading").textContent = tpl.title;
+      document.getElementById("template-editor").value = tpl.body;
+    }
+    function selectTemplate(id) { activeTemplate = id; renderTemplates(); }
+
+    function renderFAQ() {
+      const q = document.getElementById("faq-filter").value.trim().toLowerCase();
+      const items = FAQS.filter(f => !q || f.q.toLowerCase().includes(q) || f.a.toLowerCase().includes(q));
+      document.getElementById("faq-list").innerHTML = items.map((f, i) => `
+        <div class="border border-slate-200 rounded-xl overflow-hidden">
+          <button onclick="toggleFaq(${i})" class="w-full text-left px-4 py-3 bg-slate-50 hover:bg-slate-100 font-semibold text-navy-900 text-xs sm:text-sm flex justify-between items-center gap-2">
+            <span>${f.q}</span><i class="fa-solid fa-chevron-down text-xs text-slate-500"></i>
+          </button>
+          <div id="faq-b-${i}" class="hidden px-4 py-3 text-xs sm:text-sm text-slate-600 bg-white border-t border-slate-200">${f.a}</div>
+        </div>`).join("");
+    }
+    function toggleFaq(i) { document.getElementById(`faq-b-${i}`).classList.toggle("hidden"); }
+
+    function renderGlossary() {
+      const q = document.getElementById("glossary-filter").value.trim().toLowerCase();
+      const items = GLOSSARY.filter(g => !q || g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q));
+      document.getElementById("glossary-grid").innerHTML = items.map(g => `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="font-bold text-navy-900 text-sm">${g.term}</div>
+          <p class="text-xs text-slate-600 mt-1">${g.def}</p>
+        </div>`).join("");
+    }
+
+    function runGlobalSearch(val) {
+      const q = val.trim().toLowerCase();
+      const panel = document.getElementById("search-results-panel");
+      const clearBtn = document.getElementById("clear-global-search");
+      if (!q) { panel.classList.add("hidden"); clearBtn.classList.add("hidden"); return; }
+      clearBtn.classList.remove("hidden");
+
+      const hits = [];
+      STAGES.forEach(s => { if (s.title.toLowerCase().includes(q) || s.guard.toLowerCase().includes(q)) hits.push({ label: `Stage ${s.id}: ${s.title}`, tab: "roadmap", fn: () => selectStage(s.id) }); });
+      PITFALLS.forEach(p => { if (p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)) hits.push({ label: p.title, tab: "ccs", fn: null }); });
+      TEMPLATES.forEach(t => { if (t.title.toLowerCase().includes(q) || t.body.toLowerCase().includes(q)) hits.push({ label: t.title, tab: "templates", fn: () => selectTemplate(t.id) }); });
+      GLOSSARY.forEach(g => { if (g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q)) hits.push({ label: `${g.term} — ${g.def}`, tab: "faq", fn: null }); });
+
+      document.getElementById("search-term-display").textContent = val;
+      document.getElementById("search-count-badge").textContent = hits.length;
+      const list = document.getElementById("search-results-list");
+      list.innerHTML = hits.length ? hits.map((h, i) => `<button data-i="${i}" class="hit-btn text-left p-2.5 rounded-lg bg-slate-50 hover:bg-amber-50 border border-slate-200 text-xs font-medium text-navy-900 truncate">${h.label}</button>`).join("") : `<p class="text-xs text-slate-500">No matches found.</p>`;
+      list.querySelectorAll(".hit-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const hit = hits[Number(btn.dataset.i)];
+          switchTab(hit.tab);
+          if (hit.fn) hit.fn();
+          panel.classList.add("hidden");
+        });
+      });
+      panel.classList.remove("hidden");
+    }
+
+    document.querySelectorAll(".nav-tab").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.querySelectorAll(".role-btn").forEach(b => b.addEventListener("click", () => { activeRole = b.dataset.role; renderChecklist(); }));
+    document.querySelectorAll(".pf-btn").forEach(b => b.addEventListener("click", () => { activePitfallFilter = b.dataset.pf; renderPitfalls(); }));
+    document.getElementById("reset-role-btn").addEventListener("click", () => {
+      const all = loadChecks(); all[activeRole] = {}; saveChecks(all); renderChecklist(); toast(`${activeRole} checklist reset.`);
+    });
+    document.getElementById("copy-template-btn").addEventListener("click", () => {
+      const ta = document.getElementById("template-editor");
+      ta.select();
+      try { document.execCommand("copy"); toast("Draft copied to clipboard."); } catch { toast("Select and copy manually."); }
+    });
+    document.getElementById("faq-filter").addEventListener("input", renderFAQ);
+    document.getElementById("glossary-filter").addEventListener("input", renderGlossary);
+    document.getElementById("global-search").addEventListener("input", e => runGlobalSearch(e.target.value));
+    document.getElementById("clear-global-search").addEventListener("click", () => { document.getElementById("global-search").value = ""; runGlobalSearch(""); });
+    document.getElementById("close-search-panel").addEventListener("click", () => document.getElementById("search-results-panel").classList.add("hidden"));
+
+    window.addEventListener("DOMContentLoaded", () => {
+      setFramework("ccs");
+      renderRoadmap();
+      renderChecklist();
+      renderPitfalls();
+      renderTemplates();
+      renderFAQ();
+      renderGlossary();
+    });
+  </script>
+</body>
+</html>
